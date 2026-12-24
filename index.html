@@ -136,7 +136,7 @@ main>.wrap{flex:1;min-height:0;display:flex;flex-direction:column}
 #pond{flex:1;display:grid;gap:clamp(8px,1.5vmin,18px);align-content:stretch;min-height:0}
 .slot{display:flex;align-items:center;justify-content:center;min-height:0;min-width:0;container-type:size}
 .bub,.dot{--c:var(--cyan);--c2:rgba(31,229,255,.25)}
-.bub{position:relative;width:min(100%,100cqh);aspect-ratio:1;padding:17% 15%;color:#fff;
+.bub{position:relative;width:min(100%,100cqh);aspect-ratio:1;overflow:hidden;padding:17% 15%;color:#fff;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;
   border:none;background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 45%,#0A1424));
   clip-path:polygon(50% 0%,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);filter:drop-shadow(0 0 10px var(--c2));
@@ -159,9 +159,10 @@ main>.wrap{flex:1;min-height:0;display:flex;flex-direction:column}
 .dot.k2{font-family:var(--display);font-size:.72rem;font-weight:700}
 .bub .tag{font-family:var(--display);font-weight:700;font-size:.58em;letter-spacing:.14em;
   text-transform:uppercase;color:var(--c);opacity:.95;margin-bottom:1px;text-shadow:0 0 10px var(--c2)}
-.bub .zh{font-family:var(--han);font-weight:500;line-height:1.05;text-shadow:0 0 16px var(--c)}
-.bub .py{font-family:var(--mono);font-weight:700;line-height:1.2;color:#FFE6BD;text-shadow:0 0 12px var(--c2)}
-.bub .en{font-family:var(--ui);font-weight:700;line-height:1.2;color:#E6FFF2}
+.bub .zh{font-family:var(--han);font-weight:500;line-height:1.05;white-space:nowrap;text-shadow:0 0 16px var(--c)}
+.bub .py{font-family:var(--mono);font-weight:700;line-height:1.2;white-space:nowrap;color:#FFE6BD;text-shadow:0 0 12px var(--c2)}
+.bub .en{font-family:var(--ui);font-weight:700;line-height:1.18;color:#E6FFF2;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .bub .pos{font-family:var(--mono);font-size:.58em;opacity:.65;margin-top:1px}
 .bub.pick{transform:scale(1.1) translateY(-4px);filter:drop-shadow(0 0 32px var(--c)) brightness(1.45)}
 .bub.pick::before{background:linear-gradient(165deg,color-mix(in srgb,var(--c) 70%,#070E1C) 0%,
@@ -182,9 +183,9 @@ main>.wrap{flex:1;min-height:0;display:flex;flex-direction:column}
 @media (prefers-reduced-motion:reduce){.bub,.play{animation:none}.bub.pop{animation:fade .2s forwards}
   .drop{display:none}@keyframes fade{to{opacity:0;transform:scale(.8)}}}
 .ovbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.ovbtns .btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 20px;font-size:.92rem}
-.ovbtns .btn span{font-family:var(--ui);font-weight:500;font-size:.76rem;letter-spacing:0;
-  text-transform:none;opacity:.75}
+.ovbtns .btn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:13px 24px;font-size:.95rem}
+.ovbtns .btn span{font-family:var(--ui);font-weight:700;font-size:1rem;letter-spacing:0;
+  text-transform:none;opacity:.95}
 /* ---- stickers ---- */
 #stk b{color:var(--lime);font-family:var(--mono);font-size:.82rem}
 .fly{position:fixed;left:50%;top:50%;width:230px;height:230px;object-fit:contain;z-index:40;
@@ -200,8 +201,8 @@ main>.wrap{flex:1;min-height:0;display:flex;flex-direction:column}
 .newtag{font-family:var(--display);font-weight:700;font-size:.74rem;letter-spacing:.16em;
   text-transform:uppercase;color:var(--lime);margin:0 0 4px;text-shadow:0 0 14px rgba(75,255,159,.6)}
 .stkname{font-family:var(--ui);font-weight:700;font-size:1.05rem;color:var(--ink);margin:0 0 14px}
-.ovstk{width:150px;height:150px;object-fit:contain;margin:4px auto 6px;display:block;
-  filter:drop-shadow(0 0 20px rgba(75,255,159,.5))}
+.ovstk{width:230px;height:230px;object-fit:contain;margin:6px auto 8px;display:block;
+  filter:drop-shadow(0 0 28px rgba(75,255,159,.55))}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px;margin-top:4px}
 .cell{aspect-ratio:1;border:1px solid var(--line);border-radius:10px;background:rgba(10,20,36,.8);
   display:flex;align-items:center;justify-content:center;padding:7px;position:relative}
@@ -226,7 +227,7 @@ main>.wrap{flex:1;min-height:0;display:flex;flex-direction:column}
 .scrim{position:fixed;inset:0;background:rgba(3,6,14,.84);display:flex;align-items:center;
   justify-content:center;padding:20px;z-index:20;backdrop-filter:blur(3px)}
 .panel{background:linear-gradient(180deg,#0E1A2E,#0A1424);border:1px solid rgba(31,229,255,.4);
-  border-radius:10px;padding:28px 32px;text-align:center;max-width:430px;width:100%;
+  border-radius:10px;padding:28px 32px;text-align:center;max-width:470px;width:100%;
   box-shadow:0 0 50px rgba(31,229,255,.25)}
 .panel.wide{max-width:620px;text-align:left;max-height:86vh;overflow:auto}
 .panel h2{font-family:var(--display);font-weight:900;font-size:1.3rem;letter-spacing:.06em;
@@ -240,6 +241,13 @@ main>.wrap{flex:1;min-height:0;display:flex;flex-direction:column}
 .hint{font-size:.84rem;color:var(--muted);font-family:var(--mono)}
 .key{font-family:var(--mono);font-size:.8rem;border:1px solid var(--line);border-radius:4px;
   padding:1px 7px;background:var(--sunk);color:var(--cyan)}
+@media (max-width:640px){
+  .btn{font-size:.68rem;padding:7px 11px}
+  .brand b{font-size:1.05rem}.brand span{display:none}
+  .stat{gap:9px;font-size:.66rem}
+  #tray .lab{font-size:.7rem}
+  #trayRow .empty{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.8rem}
+}
 </style>
 
 <header><div class="bar wrap">
@@ -348,7 +356,6 @@ main>.wrap{flex:1;min-height:0;display:flex;flex-direction:column}
     <button class="btn" id="ovAgain">↻ 再玩这组<span>Play the same words again</span></button>
     <button class="btn primary" id="ovB">★ 换新词<span>New words</span></button>
   </div>
-  <p class="hint" style="margin-top:14px">Press <b>R</b> to replay · <b>N</b> for new words</p>
 </div></div>
 
 <script>
@@ -476,23 +483,30 @@ function deal(keep){
   const n=Math.min(S.n,p.length);
   if(keep && !(lastWords&&lastWords.length)) keep=false;
   if(n<2){ pond.innerHTML='<p style="margin:auto;color:var(--muted)">No words here.</p>'; return }
-  const words = (keep && lastWords && lastWords.length) ? shuffle(lastWords.slice())
-                                                     : shuffle(p.slice()).slice(0,n);
+  let words;
+  if(keep && lastWords && lastWords.length){ words=shuffle(lastWords.slice()) }
+  else{
+    const prev=new Set((lastWords||[]).map(w=>w[0]));
+    const fresh=p.filter(w=>!prev.has(w[0]));          // don't repeat last round's words
+    words = (fresh.length>=n) ? shuffle(fresh).slice(0,n) : shuffle(p.slice()).slice(0,n);
+  }
   lastWords=words.slice(); total=words.length;
   let cards=[];
   words.forEach((w,i)=>{ cards.push({id:i,k:0,t:w[0]});
     if(S.m!==2) cards.push({id:i,k:1,t:w[1]});
     if(S.m!==1) cards.push({id:i,k:2,t:w[2],pos:w[3]}); });
   shuffle(cards);
-  const cols=Math.min(6,Math.max(3,Math.ceil(Math.sqrt(cards.length*1.1))));
+  let cols=Math.min(6,Math.max(3,Math.ceil(Math.sqrt(cards.length*1.1))));
+  const cw=pond.clientWidth||window.innerWidth;
+  cols=Math.max(2,Math.min(cols,Math.floor(cw/96)));
   pond.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;
   pond.style.gridTemplateRows=`repeat(${Math.ceil(cards.length/cols)},minmax(0,1fr))`;
   const sc = cards.length>16 ? .9 : 1.05;
   pond.innerHTML = cards.map((c,i)=>{
     const body = (
-        c.k===0 ? `<span class="zh" style="font-size:${(c.t.length>4?1.55:c.t.length>3?1.95:c.t.length>2?2.3:2.8)*sc}rem">${c.t}</span>`
-      : c.k===1 ? `<span class="py" style="font-size:${(c.t.length>12?1.1:c.t.length>8?1.35:1.6)*sc}rem">${c.t}</span>`
-      : `<span class="en" style="font-size:${1.16*sc}rem">${short(c.t)}</span><span class="pos">${c.pos||''}</span>`);
+        c.k===0 ? `<span class="zh" style="font-size:min(${(c.t.length>4?1.55:c.t.length>3?1.95:c.t.length>2?2.3:2.8)*sc}rem, ${(50/Math.max(1,c.t.length)).toFixed(1)}cqw, ${(50/Math.max(1,c.t.length)).toFixed(1)}cqh)">${c.t}</span>`
+      : c.k===1 ? `<span class="py" style="font-size:min(${(c.t.length>12?1.1:c.t.length>8?1.35:1.6)*sc}rem, ${(95/Math.max(3,c.t.length)).toFixed(1)}cqw, ${(95/Math.max(3,c.t.length)).toFixed(1)}cqh)">${c.t}</span>`
+      : `<span class="en" style="font-size:min(${1.16*sc}rem, 13cqw, 11cqh)">${short(c.t)}</span><span class="pos">${c.pos||''}</span>`);
     return `<div class="slot"><button class="bub k${c.k}" data-id="${c.id}" style="animation-delay:${(i%7)*.4}s">${body}</button></div>`;
   }).join('');
   $('left').textContent=`${n} 词 left`;
@@ -549,7 +563,7 @@ addEventListener('keydown',e=>{ if((e.key==='n'||e.key==='N')&&!$('play').hidden
   if((e.key==='r'||e.key==='R')&&!$('play').hidden) deal(true);
   if(e.key==='Escape'){ $('howto').hidden=true; $('coll').hidden=true } });
 /* ---------- stickers ---------- */
-const STICKERS = [["code-bug-hunter.webp", "Bug Hunter"], ["code-coffee-code.webp", "Coffee Code"], ["code-cpp-plus.webp", "Cpp Plus"], ["code-eat-sleep.webp", "Eat Sleep"], ["code-git-commit.webp", "Git Commit"], ["code-hello-world.webp", "Hello World"], ["code-html-css.webp", "Html Css"], ["code-java-cup.webp", "Java Cup"], ["code-javascript-js.webp", "Javascript Js"], ["code-python-snake.webp", "Python Snake"], ["code-sql-database.webp", "Sql Database"], ["code-think-code.webp", "Think Code"], ["computer-all-in-one.webp", "All In One"], ["computer-allinone-ctrl.webp", "Allinone Ctrl"], ["computer-arcade-insertcoin.webp", "Arcade Insertcoin"], ["computer-arcade.webp", "Arcade"], ["computer-flipphone-hello.webp", "Flipphone Hello"], ["computer-flipphone.webp", "Flipphone"], ["computer-gaming-desktop.webp", "Gaming Desktop"], ["computer-gaming-gg.webp", "Gaming Gg"], ["computer-handheld-gameon.webp", "Handheld Gameon"], ["computer-handheld.webp", "Handheld"], ["computer-laptop-codemode.webp", "Laptop Codemode"], ["computer-laptop.webp", "Laptop"], ["computer-mainframe-bigiron.webp", "Mainframe Bigiron"], ["computer-mainframe.webp", "Mainframe"], ["computer-raspberrypi-tiny.webp", "Raspberrypi Tiny"], ["computer-raspberrypi.webp", "Raspberrypi"], ["computer-retro-80s.webp", "Retro 80S"], ["computer-retro-hello.webp", "Retro Hello"], ["computer-smartwatch-time.webp", "Smartwatch Time"], ["computer-smartwatch.webp", "Smartwatch"], ["computer-supercomputer-brain.webp", "Supercomputer Brain"], ["computer-supercomputer.webp", "Supercomputer"], ["computer-tablet-tap.webp", "Tablet Tap"], ["computer-tablet.webp", "Tablet"], ["tech-3d-cat-meow.webp", "Cat Meow"], ["tech-3d-chess-check.webp", "Chess Check"], ["tech-3d-crown-royal.webp", "Crown Royal"], ["tech-3d-dino-roar.webp", "Dino Roar"], ["tech-3d-fail-spaghetti.webp", "Fail Spaghetti"], ["tech-3d-filament-power.webp", "Filament Power"], ["tech-3d-gear-print.webp", "Gear Print"], ["tech-3d-heart-love.webp", "Heart Love"], ["tech-3d-octopus-ink.webp", "Octopus Ink"], ["tech-3d-penguin-waddle.webp", "Penguin Waddle"], ["tech-3d-phonestand-hold.webp", "Phonestand Hold"], ["tech-3d-robot-made.webp", "Robot Made"], ["tech-3d-rocket-moon.webp", "Rocket Moon"], ["tech-3d-shades-cool.webp", "Shades Cool"], ["tech-3d-skull-cool.webp", "Skull Cool"], ["tech-3d-vase-mode.webp", "Vase Mode"], ["tech-3dprinter-magic.webp", "Magic"], ["tech-console-player1.webp", "Console Player1"], ["tech-controller.webp", "Controller"], ["tech-drone.webp", "Drone"], ["tech-ebike-ride.webp", "Ebike Ride"], ["tech-gamingchair-boss.webp", "Gamingchair Boss"], ["tech-guitar-rock.webp", "Guitar Rock"], ["tech-headphones.webp", "Headphones"], ["tech-hoverboard-float.webp", "Hoverboard Float"], ["tech-keyboard.webp", "Keyboard"], ["tech-mouse-click.webp", "Mouse Click"], ["tech-phone-noservice.webp", "Phone Noservice"], ["tech-robot.webp", "Robot"], ["tech-rocket.webp", "Rocket"], ["tech-scooter-zoom.webp", "Scooter Zoom"], ["tech-skateboard.webp", "Skateboard"], ["tech-speaker-music.webp", "Speaker Music"], ["tech-vr-world.webp", "Vr World"], ["tech-vr.webp", "Vr"], ["tech-webcam-smile.webp", "Webcam Smile"], ["techbro-404.webp", "404"], ["techbro-git-commit.webp", "Git Commit"], ["techbro-not-a-bug.webp", "Not A Bug"], ["techbro-works-on-my-machine.webp", "Works On My Machine"]];
+const STICKERS = [["code-bug-hunter.webp", "Bug Hunter"], ["code-coffee-code.webp", "Coffee Code"], ["code-cpp-plus.webp", "Cpp Plus"], ["code-eat-sleep.webp", "Eat Sleep"], ["code-git-commit.webp", "Git Commit"], ["code-hello-world.webp", "Hello World"], ["code-html-css.webp", "Html Css"], ["code-java-cup.webp", "Java Cup"], ["code-javascript-js.webp", "Javascript Js"], ["code-python-snake.webp", "Python Snake"], ["code-sql-database.webp", "Sql Database"], ["code-think-code.webp", "Think Code"], ["computer-all-in-one.webp", "All In One"], ["computer-allinone-ctrl.webp", "Allinone Ctrl"], ["computer-arcade-insertcoin.webp", "Arcade Insertcoin"], ["computer-arcade.webp", "Arcade"], ["computer-flipphone-hello.webp", "Flipphone Hello"], ["computer-flipphone.webp", "Flipphone"], ["computer-gaming-desktop.webp", "Gaming Desktop"], ["computer-gaming-gg.webp", "Gaming Gg"], ["computer-handheld-gameon.webp", "Handheld Gameon"], ["computer-handheld.webp", "Handheld"], ["computer-laptop-codemode.webp", "Laptop Codemode"], ["computer-laptop.webp", "Laptop"], ["computer-mainframe-bigiron.webp", "Mainframe Bigiron"], ["computer-mainframe.webp", "Mainframe"], ["computer-raspberrypi-tiny.webp", "Raspberrypi Tiny"], ["computer-raspberrypi.webp", "Raspberrypi"], ["computer-retro-80s.webp", "Retro 80S"], ["computer-retro-hello.webp", "Retro Hello"], ["computer-smartwatch-time.webp", "Smartwatch Time"], ["computer-smartwatch.webp", "Smartwatch"], ["computer-supercomputer-brain.webp", "Supercomputer Brain"], ["computer-supercomputer.webp", "Supercomputer"], ["computer-tablet-tap.webp", "Tablet Tap"], ["computer-tablet.webp", "Tablet"], ["tech-3d-cat-meow.webp", "Cat Meow"], ["tech-3d-chess-check.webp", "Chess Check"], ["tech-3d-crown-royal.webp", "Crown Royal"], ["tech-3d-dino-roar.webp", "Dino Roar"], ["tech-3d-fail-spaghetti.webp", "Fail Spaghetti"], ["tech-3d-filament-power.webp", "Filament Power"], ["tech-3d-gear-print.webp", "Gear Print"], ["tech-3d-heart-love.webp", "Heart Love"], ["tech-3d-octopus-ink.webp", "Octopus Ink"], ["tech-3d-penguin-waddle.webp", "Penguin Waddle"], ["tech-3d-phonestand-hold.webp", "Phonestand Hold"], ["tech-3d-robot-made.webp", "Robot Made"], ["tech-3d-rocket-moon.webp", "Rocket Moon"], ["tech-3d-shades-cool.webp", "Shades Cool"], ["tech-3d-skull-cool.webp", "Skull Cool"], ["tech-3d-vase-mode.webp", "Vase Mode"], ["tech-3dprinter-magic.webp", "3D Printer Magic"], ["tech-console-player1.webp", "Console Player1"], ["tech-controller.webp", "Controller"], ["tech-drone.webp", "Drone"], ["tech-ebike-ride.webp", "Ebike Ride"], ["tech-gamingchair-boss.webp", "Gamingchair Boss"], ["tech-guitar-rock.webp", "Guitar Rock"], ["tech-headphones.webp", "Headphones"], ["tech-hoverboard-float.webp", "Hoverboard Float"], ["tech-keyboard.webp", "Keyboard"], ["tech-mouse-click.webp", "Mouse Click"], ["tech-phone-noservice.webp", "Phone Noservice"], ["tech-robot.webp", "Robot"], ["tech-rocket.webp", "Rocket"], ["tech-scooter-zoom.webp", "Scooter Zoom"], ["tech-skateboard.webp", "Skateboard"], ["tech-speaker-music.webp", "Speaker Music"], ["tech-vr-world.webp", "Vr World"], ["tech-vr.webp", "Vr"], ["tech-webcam-smile.webp", "Webcam Smile"], ["techbro-404.webp", "404"], ["techbro-git-commit.webp", "Git Commit"], ["techbro-not-a-bug.webp", "Not A Bug"], ["techbro-works-on-my-machine.webp", "Works On My Machine"]];
 const sGet=()=>{ try{ return JSON.parse(localStorage.getItem('mg-stick')||'[]') }catch(e){ return [] } };
 const sSet=a=>{ try{ localStorage.setItem('mg-stick',JSON.stringify(a)) }catch(e){} };
 function sCount(){ const got=sGet();
