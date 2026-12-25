@@ -248,6 +248,11 @@ main>.wrap{flex:1;min-height:0;display:flex;flex-direction:column}
   #tray .lab{font-size:.7rem}
   #trayRow .empty{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.8rem}
 }
+#trayRow .thumb{position:relative;flex:none;display:block}
+#trayRow .thumb i{position:absolute;right:-2px;bottom:-2px;font-style:normal;font-family:var(--display);
+  font-size:.6rem;font-weight:700;background:var(--lime);color:#06241A;border-radius:999px;padding:0 5px}
+.cell .x{position:absolute;top:4px;right:6px;font-style:normal;font-family:var(--display);font-weight:700;
+  font-size:.66rem;color:#06241A;background:var(--lime);border-radius:999px;padding:1px 6px;z-index:1}
 </style>
 
 <header><div class="bar wrap">
@@ -311,7 +316,7 @@ main>.wrap{flex:1;min-height:0;display:flex;flex-direction:column}
     <li><b>Cyan = 汉字 · Amber = 拼音 · Green = English.</b> One of each colour on the board makes a word.</li>
     <li>Click the three tiles that go together. Say the word out loud as you click.</li>
     <li>Right — they <b>flare and vanish</b>. Wrong — they flash red and stay. Try again.</li>
-    <li>Clear the whole grid to finish — you earn a <b>new sticker</b> every round. 76 to collect!</li>
+    <li>Clear the whole grid to finish — you earn a <b>sticker</b> every round. 76 different ones, and they keep coming after that!</li>
   </ol>
   <button class="play" id="go">▶ 开始 Start</button>
 </div></section>
@@ -335,7 +340,7 @@ main>.wrap{flex:1;min-height:0;display:flex;flex-direction:column}
     <li>Three tiles make one word: the <b>characters</b>, its <b>pinyin</b>, and its <b>English</b>.</li>
     <li>Click the three that go together. Say the word out loud as you click.</li>
     <li>Right — they <b>flare and vanish</b>. Wrong — they flash red and stay.</li>
-    <li>Clear the grid as fast as you can — every finished round earns you a <b>new sticker</b> for your collection (76 to collect).</li>
+    <li>Clear the grid as fast as you can — every finished round earns a <b>sticker</b> — 76 different ones, and they never run out.</li>
   </ol>
   <div style="text-align:center;margin-top:20px"><button class="btn primary" id="hx">好 Got it</button></div>
 </div></div>
@@ -350,7 +355,7 @@ main>.wrap{flex:1;min-height:0;display:flex;flex-direction:column}
 
 <div id="over" class="scrim" hidden><div class="panel">
   <h2 id="ovT"></h2><p id="ovP"></p>
-  <div id="ovWin" hidden><p class="newtag">★ 新贴纸 New sticker</p>
+  <div id="ovWin" hidden><p class="newtag" id="ovTag">★ 新贴纸 New sticker</p>
     <img class="ovstk" id="ovImg" alt=""><p class="stkname" id="ovName"></p></div>
   <div class="ovbtns">
     <button class="btn" id="ovAgain">↻ 再玩这组<span>Play the same words again</span></button>
@@ -472,9 +477,9 @@ function stopClock(){ clearInterval(tick); tick=null }
 function pool(){ const seen=new Set(), out=[];
   [...S.sel].sort().forEach(k=>VOCAB[k].words.forEach(w=>{ if(!seen.has(w[0])){seen.add(w[0]);out.push(w)} }));
   return out; }
-function short(t){ if(t.length<=42) return t;
+function short(t){ const LIM=innerWidth<700?30:42; if(t.length<=LIM) return t;
   const cut=t.indexOf('(',20); const u=(cut>0?t.slice(0,cut):t).trim().replace(/[,;]$/,'');
-  return u.length<=46?u:u.slice(0,44).replace(/\s\S*$/,'')+'…'; }
+  return u.length<=LIM+4?u:u.slice(0,LIM+2).replace(/\s\S*$/,'')+'…'; }
 
 let lastWords=null;
 function deal(keep){
@@ -551,8 +556,10 @@ function finish(){
   $('ovT').innerHTML=`<span class="win">${rec&&prev?'新纪录！':'太好了！'}</span>`;
   $('ovP').textContent=`${fmt(ms)} · ${total} words`+(prev?(rec?` · beat ${fmt(prev)}`:` · best ${fmt(prev)}`):'');
   const pick=award();
-  if(pick){ $('ovImg').src='stickers/'+pick[0]; $('ovName').textContent=pick[1]; $('ovWin').hidden=false; }
-  else { $('ovWin').hidden=true; }
+  $('ovImg').src='stickers/'+pick[0];
+  $('ovName').textContent=pick[1]+(pick[2]>1?'  ×'+pick[2]:'');
+  $('ovTag').textContent=pick[2]>1?'★ 又一个 Another one':'★ 新贴纸 New sticker';
+  $('ovWin').hidden=false;
   $('over').hidden=false;
   [620,780,960].forEach((f,i)=>setTimeout(()=>tone(f,.16,'sine',.14),i*120));
   if(pick) setTimeout(()=>flyIn(pick),240);
@@ -564,23 +571,30 @@ addEventListener('keydown',e=>{ if((e.key==='n'||e.key==='N')&&!$('play').hidden
   if(e.key==='Escape'){ $('howto').hidden=true; $('coll').hidden=true } });
 /* ---------- stickers ---------- */
 const STICKERS = [["code-bug-hunter.webp", "Bug Hunter"], ["code-coffee-code.webp", "Coffee Code"], ["code-cpp-plus.webp", "Cpp Plus"], ["code-eat-sleep.webp", "Eat Sleep"], ["code-git-commit.webp", "Git Commit"], ["code-hello-world.webp", "Hello World"], ["code-html-css.webp", "Html Css"], ["code-java-cup.webp", "Java Cup"], ["code-javascript-js.webp", "Javascript Js"], ["code-python-snake.webp", "Python Snake"], ["code-sql-database.webp", "Sql Database"], ["code-think-code.webp", "Think Code"], ["computer-all-in-one.webp", "All In One"], ["computer-allinone-ctrl.webp", "Allinone Ctrl"], ["computer-arcade-insertcoin.webp", "Arcade Insertcoin"], ["computer-arcade.webp", "Arcade"], ["computer-flipphone-hello.webp", "Flipphone Hello"], ["computer-flipphone.webp", "Flipphone"], ["computer-gaming-desktop.webp", "Gaming Desktop"], ["computer-gaming-gg.webp", "Gaming Gg"], ["computer-handheld-gameon.webp", "Handheld Gameon"], ["computer-handheld.webp", "Handheld"], ["computer-laptop-codemode.webp", "Laptop Codemode"], ["computer-laptop.webp", "Laptop"], ["computer-mainframe-bigiron.webp", "Mainframe Bigiron"], ["computer-mainframe.webp", "Mainframe"], ["computer-raspberrypi-tiny.webp", "Raspberrypi Tiny"], ["computer-raspberrypi.webp", "Raspberrypi"], ["computer-retro-80s.webp", "Retro 80S"], ["computer-retro-hello.webp", "Retro Hello"], ["computer-smartwatch-time.webp", "Smartwatch Time"], ["computer-smartwatch.webp", "Smartwatch"], ["computer-supercomputer-brain.webp", "Supercomputer Brain"], ["computer-supercomputer.webp", "Supercomputer"], ["computer-tablet-tap.webp", "Tablet Tap"], ["computer-tablet.webp", "Tablet"], ["tech-3d-cat-meow.webp", "Cat Meow"], ["tech-3d-chess-check.webp", "Chess Check"], ["tech-3d-crown-royal.webp", "Crown Royal"], ["tech-3d-dino-roar.webp", "Dino Roar"], ["tech-3d-fail-spaghetti.webp", "Fail Spaghetti"], ["tech-3d-filament-power.webp", "Filament Power"], ["tech-3d-gear-print.webp", "Gear Print"], ["tech-3d-heart-love.webp", "Heart Love"], ["tech-3d-octopus-ink.webp", "Octopus Ink"], ["tech-3d-penguin-waddle.webp", "Penguin Waddle"], ["tech-3d-phonestand-hold.webp", "Phonestand Hold"], ["tech-3d-robot-made.webp", "Robot Made"], ["tech-3d-rocket-moon.webp", "Rocket Moon"], ["tech-3d-shades-cool.webp", "Shades Cool"], ["tech-3d-skull-cool.webp", "Skull Cool"], ["tech-3d-vase-mode.webp", "Vase Mode"], ["tech-3dprinter-magic.webp", "3D Printer Magic"], ["tech-console-player1.webp", "Console Player1"], ["tech-controller.webp", "Controller"], ["tech-drone.webp", "Drone"], ["tech-ebike-ride.webp", "Ebike Ride"], ["tech-gamingchair-boss.webp", "Gamingchair Boss"], ["tech-guitar-rock.webp", "Guitar Rock"], ["tech-headphones.webp", "Headphones"], ["tech-hoverboard-float.webp", "Hoverboard Float"], ["tech-keyboard.webp", "Keyboard"], ["tech-mouse-click.webp", "Mouse Click"], ["tech-phone-noservice.webp", "Phone Noservice"], ["tech-robot.webp", "Robot"], ["tech-rocket.webp", "Rocket"], ["tech-scooter-zoom.webp", "Scooter Zoom"], ["tech-skateboard.webp", "Skateboard"], ["tech-speaker-music.webp", "Speaker Music"], ["tech-vr-world.webp", "Vr World"], ["tech-vr.webp", "Vr"], ["tech-webcam-smile.webp", "Webcam Smile"], ["techbro-404.webp", "404"], ["techbro-git-commit.webp", "Git Commit"], ["techbro-not-a-bug.webp", "Not A Bug"], ["techbro-works-on-my-machine.webp", "Works On My Machine"]];
-const sGet=()=>{ try{ return JSON.parse(localStorage.getItem('mg-stick')||'[]') }catch(e){ return [] } };
-const sSet=a=>{ try{ localStorage.setItem('mg-stick',JSON.stringify(a)) }catch(e){} };
-function sCount(){ const got=sGet();
-  $('stk').querySelector('b').textContent=got.length+'/'+STICKERS.length;
-  $('trayN').textContent=got.length+'/'+STICKERS.length;
-  const row=$('trayRow');
-  row.innerHTML = got.length
-    ? got.map(f=>{ const m=STICKERS.find(x=>x[0]===f);
-        return `<img src="stickers/${f}" alt="${m?m[1]:''}" title="${m?m[1]:''}" loading="lazy">` }).join('')
+const sGet=()=>{ try{ const v=JSON.parse(localStorage.getItem('mg-stick')||'{}');
+    if(Array.isArray(v)){ const o={}; v.forEach(f=>o[f]=(o[f]||0)+1); return o } return v||{} }catch(e){ return {} } };
+const sSet=o=>{ try{ localStorage.setItem('mg-stick',JSON.stringify(o)) }catch(e){} };
+const sTotal=o=>Object.values(o).reduce((a,b)=>a+b,0);
+function sCount(){ const got=sGet(), uniq=Object.keys(got).length, tot=sTotal(got);
+  const lap=Math.floor(tot/STICKERS.length);
+  const badge = uniq<STICKERS.length ? uniq+'/'+STICKERS.length
+              : STICKERS.length+'/'+STICKERS.length+(lap>1?' ×'+lap:'');
+  $('stk').querySelector('b').textContent=badge;
+  $('trayN').textContent=badge;
+  const row=$('trayRow'), keys=Object.keys(got);
+  row.innerHTML = keys.length
+    ? keys.map(f=>{ const m=STICKERS.find(x=>x[0]===f), n=got[f];
+        return `<span class="thumb">${n>1?`<i>×${n}</i>`:''}<img src="stickers/${f}" alt="${m?m[1]:''}" title="${m?m[1]:''}" loading="lazy"></span>` }).join('')
     : '<span class="empty">Finish a round to earn your first sticker →</span>';
   row.scrollLeft=row.scrollWidth;
 }
 function award(){
-  const got=sGet(), left=STICKERS.filter(s=>!got.includes(s[0]));
-  if(!left.length) return null;
-  const pick=left[Math.random()*left.length|0];
-  got.push(pick[0]); sSet(got); sCount(); return pick;
+  const got=sGet();
+  const min=Math.min(...STICKERS.map(s=>got[s[0]]||0));     // no repeats until every sticker is earned
+  const pick=STICKERS.filter(s=>(got[s[0]]||0)===min);
+  const p=pick[Math.random()*pick.length|0];
+  got[p[0]]=(got[p[0]]||0)+1; sSet(got); sCount();
+  return [p[0],p[1],got[p[0]]];
 }
 function flyIn(pick){
   const img=document.createElement('img');
@@ -599,13 +613,13 @@ function flyIn(pick){
   [880,1180,1480].forEach((f,i)=>setTimeout(()=>tone(f,.12,'triangle',.12),i*90));
 }
 function openColl(){
-  const got=sGet();
-  $('cCount').textContent=got.length+' of '+STICKERS.length+' collected'+
-    (got.length===STICKERS.length?' — 全部收集完成！ Complete!':'');
-  $('cFill').style.width=(100*got.length/STICKERS.length)+'%';
-  $('cGrid').innerHTML=STICKERS.map(([f,n])=>got.includes(f)
-    ? `<div class="cell got" title="${n}"><img src="stickers/${f}" alt="${n}" loading="lazy"></div>`
-    : `<div class="cell locked" title="?"></div>`).join('');
+  const got=sGet(), uniq=Object.keys(got).length, tot=sTotal(got);
+  $('cCount').textContent = uniq+' of '+STICKERS.length+' different · '+tot+' earned in total'+
+    (uniq===STICKERS.length?' — 全部收集完成！ Complete!':'');
+  $('cFill').style.width=(100*uniq/STICKERS.length)+'%';
+  $('cGrid').innerHTML=STICKERS.map(([f,n])=>{ const c=got[f]||0;
+    return c ? `<div class="cell got" title="${n}${c>1?' ×'+c:''}">${c>1?`<i class="x">×${c}</i>`:''}<img src="stickers/${f}" alt="${n}" loading="lazy"></div>`
+             : `<div class="cell locked" title="?"></div>` }).join('');
   $('coll').hidden=false;
 }
 $('stk').onclick=openColl; $('trayAll').onclick=openColl; $('cX').onclick=()=>$('coll').hidden=true;
